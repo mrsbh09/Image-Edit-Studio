@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Layer Image Studio & Enhancer</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Upload Screen -->
+    <div class="upload-container" id="uploadBox" onclick="document.getElementById('imageInput').click()">
+        <h2>📁 Click to Upload Image</h2>
+        <p style="color: #00adb5; margin-top: 10px; font-weight: bold;">Select any image to start editing</p>
+        <p style="color: #666; font-size: 12px; margin-top: 5px;">Supports PNG, JPG, JPEG, WEBP</p>
+        <input type="file" id="imageInput" accept="image/*">
+    </div>
+
+    <!-- Main Workspace Studio -->
+    <div class="editor-container" id="editorStudio">
+        <div class="toolbar">
+            <button onclick="switchTab('crop', this)">✂️ Crop</button>
+            <button onclick="switchTab('adjust', this)">🎛️ Adjust</button>
+            <button onclick="switchTab('filter', this)">🎨 Filter</button>
+            <button onclick="switchTab('opacity', this)">🏁 Canvas Opacity</button>
+            <button onclick="switchTab('text', this)">✍️ Text Settings</button>
+            <button onclick="switchTab('overlay', this)">🖼️ Add / Edit Image</button>
+            <button onclick="downloadImage()" style="background: #28a745; margin-left: auto;">💾 Download</button>
+        </div>
+
+        <div class="workspace">
+            <div class="canvas-container" id="canvasContainer">
+                <canvas id="mainCanvas"></canvas>
+                <div id="cropBox">
+                    <div class="crop-handle handle-tl" data-handle="tl"></div>
+                    <div class="crop-handle handle-tr" data-handle="tr"></div>
+                    <div class="crop-handle handle-bl" data-handle="bl"></div>
+                    <div class="crop-handle handle-br" data-handle="br"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-panel">
+            <!-- Crop Controls -->
+            <div class="control-group" id="group-crop">
+                <button onclick="applyCrop()" style="background: #28a745;">Apply Crop Cut</button>
+            </div>
+
+            <!-- Adjust Controls -->
+            <div class="control-group" id="group-adjust">
+                <label>Brightness</label>
+                <input type="range" id="brightness" min="50" max="150" value="100" oninput="applyAllEffects()">
+                <label>Contrast</label>
+                <input type="range" id="contrast" min="50" max="150" value="100" oninput="applyAllEffects()">
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="control-group" id="group-filter">
+                <label>Preset</label>
+                <select id="filterPreset" onchange="applyAllEffects()">
+                    <option value="none">Normal</option>
+                    <option value="grayscale(100%)">Grayscale</option>
+                    <option value="sepia(100%)">Sepia</option>
+                    <option value="invert(100%)">Invert</option>
+                    <option value="blur(5px)">Blur</option>
+                </select>
+            </div>
+
+            <!-- Canvas Opacity Controls -->
+            <div class="control-group" id="group-opacity">
+                <label>Layer Opacity</label>
+                <input type="range" id="layerOpacity" min="0" max="100" value="100" oninput="applyAllEffects()">
+            </div>
+
+            <!-- Live-Selected Text Controls -->
+            <div class="control-group" id="group-text">
+                <input type="text" id="textInput" placeholder="Type text..." oninput="updateSelectedTextProperty('content', this.value)">
+                <input type="color" id="textColor" value="#ffffff" oninput="updateSelectedTextProperty('color', this.value)">
+                
+                <label>Font:</label>
+                <select id="fontFamilySelect" onchange="updateSelectedTextProperty('fontFamily', this.value)">
+                    <option value="sans-serif">Sans-Serif</option>
+                    <option value="serif">Serif</option>
+                    <option value="monospace">Monospace</option>
+                    <option value="cursive">Cursive</option>
+                    <option value="fantasy">Fantasy</option>
+                </select>
+
+                <label>Size:</label>
+                <input type="range" id="fontSizeSlider" min="16" max="120" value="40" oninput="updateSelectedTextProperty('fontSize', this.value)">
+                <span id="fontSizeVal">40px</span>
+
+                <button onclick="createNewTextOverlay()" style="background: #00adb5;">+ New Text</button>
+                <button onclick="deleteSelectedElement()" id="deleteTextBtn" style="background: #dc3545; display: none;">🗑️ Delete</button>
+            </div>
+
+            <!-- Overlay Image Panel Controls -->
+            <div class="control-group" id="group-overlay">
+                <div id="imageUploadControls">
+                    <label>Choose Sub-Image:</label>
+                    <input type="file" id="overlayInput" accept="image/*" onchange="addGraphicOverlay(event)">
+                </div>
+                
+                <div id="imageEditControls" style="display: none; border-left: 2px solid #4a4a5a; padding-left: 15px; margin-left: 5px;">
+                    <span style="color:#00adb5; font-weight:bold; font-size:13px; display:block; margin-bottom:5px;">Selected Image Settings:</span>
+                    
+                    <label>Scale Width:</label>
+                    <input type="range" id="overlayWidthSlider" min="10" max="1000" value="200" oninput="scaleSelectedImageWidth(this.value)">
+                    <span id="widthVal">200px</span>
+                    
+                    <label>Opacity:</label>
+                    <input type="range" id="overlayOpacitySlider" min="10" max="100" value="100" oninput="updateSelectedImageProperty('opacity', this.value)">
+                    
+                    <button onclick="deleteSelectedElement()" style="background: #dc3545; margin-left:10px; padding: 5px 10px; font-size:12px;">🗑️ Remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+   </body>
+   </html> 
